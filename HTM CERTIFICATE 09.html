@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KioTech Certificate Generator V3</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kio-purple: #4B2E83;
+    --kio-orange: #E8501A;
+    --kio-blue: #1A3A8F;
+    --kio-dark: #1a1a2e;
+    --kio-light: #f5f5f5;
+    --kio-white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #1a1a2e;
+    min-height: 100vh;
+    color: #fff;
+  }
+
+  .app-wrapper {
+    display: flex;
+    gap: 0;
+    min-height: 100vh;
+  }
+
+  /* ===== LEFT PANEL ===== */
+  .left-panel {
+    width: 420px;
+    min-width: 420px;
+    background: #16213e;
+    border-right: 2px solid #4B2E83;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel-header {
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #4B2E83;
+  }
+
+  .panel-header .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .panel-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: #E8501A;
+    letter-spacing: 1px;
+  }
+
+  .panel-header p {
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #E8501A;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: #4B2E83;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .form-section {
+    background: #0f3460;
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid rgba(75, 46, 131, 0.4);
+  }
+
+  .form-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .form-row:last-child { margin-bottom: 0; }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+  }
+
+  label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(75, 46, 131, 0.5);
+    border-radius: 6px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    padding: 7px 10px;
+    outline: none;
+    transition: border 0.1s;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #4B2E83;
+    background: rgba(75,46,131,0.15);
+  }
+
+  select option { background: #16213e; color: #fff; }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+    line-height: 1.5;
+  }
+
+  .size-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .size-label {
+    font-size: 10px;
+    color: #888;
+    white-space: nowrap;
+    min-width: 70px;
+  }
+
+  .size-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    background: rgba(75,46,131,0.5);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .size-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #E8501A;
+    cursor: pointer;
+  }
+
+  .size-val {
+    font-size: 11px;
+    color: #E8501A;
+    font-weight: 700;
+    min-width: 28px;
+    text-align: right;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #4B2E83, #6a3fa6);
+    color: white;
+  }
+
+  .btn-primary:hover { background: linear-gradient(135deg, #5c3a9e, #7a4fbe); transform: translateY(-1px); }
+
+  .btn-orange {
+    background: linear-gradient(135deg, #E8501A, #f06030);
+    color: white;
+  }
+
+  .btn-orange:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid #4B2E83;
+    color: #b09de0;
+  }
+
+  .btn-outline:hover { background: rgba(75,46,131,0.2); }
+
+  .duration-display {
+    background: rgba(232,80,26,0.15);
+    border: 1px solid rgba(232,80,26,0.4);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #E8501A;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .file-upload-area {
+    border: 2px dashed rgba(75,46,131,0.6);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .file-upload-area:hover { border-color: #E8501A; background: rgba(232,80,26,0.05); }
+
+  .file-upload-area input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .file-upload-area p { font-size: 11px; color: #888; margin-top: 4px; }
+  .file-upload-area .icon { font-size: 24px; }
+
+  .attached-preview {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(75,46,131,0.2);
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #b09de0;
+  }
+
+  .attached-preview img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .remove-file {
+    margin-left: auto;
+    cursor: pointer;
+    color: #E8501A;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  /* ===== RIGHT PANEL - PREVIEW ===== */
+  .right-panel {
+    flex: 1;
+    background: #0d0d1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .preview-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 860px;
+    justify-content: flex-end;
+  }
+
+  .preview-toolbar .btn {
+    width: auto;
+    padding: 9px 18px;
+    font-size: 12px;
+  }
+
+  /* ===== CERTIFICATE ===== */
+  #cert-wrapper {
+    width: 860px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    aspect-ratio: 210/297;
+  }
+
+  /* Side borders */
+  .cert-border-left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    background: var(--kio-purple);
+    z-index: 5;
+  }
+
+  .cert-border-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    background: var(--kio-purple);
+    z-index: 5;
+  }
+
+  /* Orange accent strip on sides */
+  .cert-border-left::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--kio-orange);
+  }
+
+  .cert-border-right::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--kio-orange);
+  }
+
+  /* Bottom wave */
+  .cert-bottom-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 110px;
+    z-index: 4;
+  }
+
+  /* Background watermark text */
+  .cert-watermark {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+
+  .cert-watermark span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: rgba(75, 46, 131, 0.09);
+    white-space: nowrap;
+    padding: 2px 6px;
+    letter-spacing: 2px;
+    line-height: 1.4;
+    display: inline-block;
+  }
+
+  /* Certificate content */
+  .cert-content {
+    position: relative;
+    z-index: 10;
+    padding: 28px 52px 140px 52px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .cert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .cert-msme {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .cert-msme-gov {
+    font-size: 7px;
+    color: #555;
+    text-align: center;
+    line-height: 1.3;
+    max-width: 120px;
+  }
+
+  .cert-msme-logo {
+    width: 80px;
+    border: 2px solid #333;
+    padding: 4px;
+    border-radius: 3px;
+  }
+
+  .cert-msme-text {
+    font-size: 6px;
+    color: #666;
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  .kiotech-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Inline KioTech SVG logo */
+  .kiotech-svg-logo {
+    height: 55px;
+    width: auto;
+  }
+
+  /* Date row */
+  .cert-date-row {
+    text-align: right;
+    margin-bottom: 8px;
+  }
+
+  .cert-date-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  /* Title */
+  .cert-title-row {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .cert-title-text {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Dear aspirants */
+  .cert-dear {
+    font-family: 'Crimson Text', serif;
+    color: #1a1a1a;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  /* Body */
+  .cert-body {
+    font-family: 'Crimson Text', serif;
+    color: #1a1a1a;
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  /* Signature */
+  .cert-signature-area {
+    position: absolute;
+    bottom: 125px;
+    left: 52px;
+    z-index: 11;
+  }
+
+  .cert-sig-line {
+    font-family: 'Crimson Text', serif;
+    font-size: 13px;
+    color: #333;
+    margin-top: 4px;
+  }
+
+  .cert-sig-sub {
+    font-family: 'Crimson Text', serif;
+    font-size: 12px;
+    color: #555;
+  }
+
+  /* Footer address */
+  .cert-footer {
+    position: absolute;
+    bottom: 18px;
+    left: 30px;
+    right: 30px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+  }
+
+  .cert-footer-addr {
+    font-size: 9.5px;
+    line-height: 1.5;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* Attached format file preview inside cert */
+  .cert-attached-stamp {
+    position: absolute;
+    top: 120px;
+    right: 52px;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 4px;
+    opacity: 0.85;
+    z-index: 12;
+    display: none;
+  }
+
+  /* Attached image as background layer */
+  .cert-bg-format {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  @media print {
+    body { background: white; }
+    .app-wrapper { display: block; }
+    .left-panel, .preview-toolbar { display: none; }
+    .right-panel { padding: 0; background: white; }
+    #cert-wrapper { box-shadow: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ===== LEFT PANEL ===== -->
+  <div class="left-panel">
+    <div class="panel-header">
+      <div class="logo-area">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="#4B2E83" stroke-width="3"/>
+          <path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#E8501A"/>
+        </svg>
+        <h1>KioTech Cert Gen</h1>
+      </div>
+      <p>Certificate Generator V3</p>
+    </div>
+
+    <!-- STUDENT DETAILS -->
+    <div class="form-section">
+      <div class="section-title">Student Details</div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label>Student Full Name</label>
+        <input type="text" id="studentName" placeholder="e.g. VIJAY BABU NE" oninput="updateCert()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>College Name</label>
+          <input type="text" id="collegeName" placeholder="e.g. MAHENDRA ARTS AND SCIENCE COLLEGE" oninput="updateCert()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Degree</label>
+          <select id="degree" onchange="updateCert()">
+            <option value="">Select Degree</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Sc">B.Sc</option>
+            <option value="B.E">B.E</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="MCA">MCA</option>
+            <option value="M.Sc">M.Sc</option>
+            <option value="M.Tech">M.Tech</option>
+            <option value="MBA">MBA</option>
+            <option value="BBA">BBA</option>
+            <option value="B.Com">B.Com</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <input type="text" id="department" placeholder="e.g. Computer Science" oninput="updateCert()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Year</label>
+          <select id="year" onchange="updateCert()">
+            <option value="">Select Year</option>
+            <option value="I">I Year</option>
+            <option value="II">II Year</option>
+            <option value="III">III Year</option>
+            <option value="IV">IV Year</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Internship Domain</label>
+          <input type="text" id="domain" placeholder="e.g. PYTHON" oninput="updateCert()">
+        </div>
+      </div>
+    </div>
+
+    <!-- DATES -->
+    <div class="form-section">
+      <div class="section-title">Duration & Date</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>From Date</label>
+          <input type="date" id="fromDate" onchange="calcDuration()">
+        </div>
+        <div class="form-group">
+          <label>To Date</label>
+          <input type="date" id="toDate" onchange="calcDuration()">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label>Issuing Date (Default: Today)</label>
+        <input type="date" id="issuingDate" onchange="updateCert()">
+      </div>
+      <div class="duration-display" id="durationDisplay">Duration: — days (excluding Sundays)</div>
+    </div>
+
+    <!-- TEXT SIZE OPTIONS -->
+    <div class="form-section">
+      <div class="section-title">Text Size Options</div>
+
+      <div class="size-row">
+        <span class="size-label">Date</span>
+        <input type="range" class="size-slider" id="sizeDate" min="10" max="22" value="15" oninput="updateSizes()">
+        <span class="size-val" id="valDate">15</span>
+      </div>
+      <div class="size-row">
+        <span class="size-label">Title</span>
+        <input type="range" class="size-slider" id="sizeTitle" min="14" max="34" value="22" oninput="updateSizes()">
+        <span class="size-val" id="valTitle">22</span>
+      </div>
+      <div class="size-row">
+        <span class="size-label">Dear Line</span>
+        <input type="range" class="size-slider" id="sizeDear" min="12" max="28" value="18" oninput="updateSizes()">
+        <span class="size-val" id="valDear">18</span>
+      </div>
+      <div class="size-row">
+        <span class="size-label">Body Text</span>
+        <input type="range" class="size-slider" id="sizeBody" min="12" max="28" value="18" oninput="updateSizes()">
+        <span class="size-val" id="valBody">18</span>
+      </div>
+      <div class="size-row">
+        <span class="size-label">Signature</span>
+        <input type="range" class="size-slider" id="sizeSig" min="10" max="20" value="13" oninput="updateSizes()">
+        <span class="size-val" id="valSig">13</span>
+      </div>
+    </div>
+
+    <!-- CUSTOM BODY CONTENT -->
+    <div class="form-section">
+      <div class="section-title">Custom Body Content</div>
+      <div class="form-group">
+        <label>Custom Body (optional — clears default if filled)</label>
+        <textarea id="customBody" placeholder="Type your custom body text here. Use {NAME}, {DEGREE}, {COLLEGE}, {DOMAIN}, {FROM}, {TO} as placeholders..." oninput="updateCert()"></textarea>
+      </div>
+      <p style="font-size:10px;color:#888;margin-top:6px;">Leave blank to use auto-generated body from above fields.</p>
+    </div>
+
+    <!-- ATTACH FORMAT FILE -->
+    <div class="form-section">
+      <div class="section-title">Attach Format File</div>
+      <div class="file-upload-area" onclick="document.getElementById('formatFile').click()">
+        <input type="file" id="formatFile" accept=".jpg,.jpeg,.png,.psd,image/*" onchange="handleFormatFile(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;">
+        <div class="icon">📎</div>
+        <strong style="font-size:12px;color:#b09de0;">Click to attach</strong>
+        <p>Supports JPG, PNG, PSD</p>
+      </div>
+      <div id="attachedPreview" style="display:none" class="attached-preview">
+        <img id="attachedThumb" src="" alt="preview">
+        <span id="attachedName" style="flex:1;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+        <span class="remove-file" onclick="removeFormatFile()">✕</span>
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-primary" onclick="updateCert()">🔄 Preview Certificate</button>
+      <button class="btn btn-orange" onclick="printCert()">🖨️ Print / Save PDF</button>
+      <button class="btn btn-outline" onclick="downloadHTML()">💾 Download HTML</button>
+    </div>
+
+  </div>
+
+  <!-- ===== RIGHT PANEL ===== -->
+  <div class="right-panel">
+    <div class="preview-toolbar">
+      <button class="btn btn-orange" onclick="printCert()" style="width:auto;padding:9px 20px;font-size:12px;">🖨️ Print / Save PDF</button>
+    </div>
+
+    <!-- ===== CERTIFICATE ===== -->
+    <div id="cert-wrapper">
+
+      <!-- Side borders -->
+      <div class="cert-border-left"></div>
+      <div class="cert-border-right"></div>
+
+      <!-- Watermark background text -->
+      <div class="cert-watermark" id="certWatermark"></div>
+
+      <!-- Attached file as background layer -->
+      <div class="cert-bg-format" id="certBgFormat"></div>
+
+      <!-- Bottom Wave SVG -->
+      <div class="cert-bottom-wave">
+        <svg viewBox="0 0 860 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <path d="M0,60 C200,10 400,100 600,40 C750,0 820,60 860,30 L860,110 L0,110 Z" fill="#4B2E83"/>
+          <path d="M0,75 C180,30 380,110 580,55 C730,15 810,70 860,45 L860,110 L0,110 Z" fill="#E8501A" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <!-- Attached stamp preview (top right corner) -->
+      <img id="certAttachedStamp" class="cert-attached-stamp" src="" alt="">
+
+      <!-- Main Content -->
+      <div class="cert-content">
+
+        <!-- Header -->
+        <div class="cert-header">
+          <!-- MSME Left -->
+          <div class="cert-msme">
+            <div class="cert-msme-gov">Ministry of Micro, Small &amp; Medium Enterprises, Government of India</div>
+            <div class="cert-msme-logo-wrap" style="border:2px solid #333;padding:4px;border-radius:3px;text-align:center;width:80px;">
+              <div style="font-size:16px;font-weight:900;color:#1a1a1a;letter-spacing:-1px;font-family:monospace;">MSME</div>
+              <div style="font-size:6px;color:#555;letter-spacing:0.3px;line-height:1.3;margin-top:2px;">MICRO, SMALL &amp; MEDIUM ENTERPRISES</div>
+              <div style="font-size:7px;color:#555;margin-top:1px;">भारत सरकार</div>
+            </div>
+          </div>
+
+          <!-- KioTech Right -->
+          <div class="kiotech-logo-area">
+            <svg class="kiotech-svg-logo" viewBox="0 0 260 70" xmlns="http://www.w3.org/2000/svg">
+              <!-- Circular emblem -->
+              <circle cx="32" cy="32" r="28" fill="none" stroke="#4B2E83" stroke-width="3"/>
+              <path d="M20,32 L32,16 L44,32 L32,48 Z" fill="#E8501A"/>
+              <path d="M18,26 C22,22 28,20 32,20 L32,16 L18,26Z" fill="#4B2E83"/>
+              <!-- KioTech text -->
+              <text x="70" y="30" font-family="Montserrat,sans-serif" font-weight="900" font-size="28" fill="#4B2E83">Kio</text>
+              <text x="118" y="30" font-family="Montserrat,sans-serif" font-weight="900" font-size="28" fill="#E8501A">Tech</text>
+              <text x="70" y="50" font-family="Montserrat,sans-serif" font-weight="600" font-size="10" fill="#4B2E83" letter-spacing="1.5">TOMORROW'S SOLUTIONS TODAY</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Date -->
+        <div class="cert-date-row">
+          <span class="cert-date-text" id="certDate" style="font-size:15px;">Date : 22.06.2026</span>
+        </div>
+
+        <!-- Title -->
+        <div class="cert-title-row">
+          <div class="cert-title-text" id="certTitle" style="font-size:22px;"><U>ATTENDANCE CERTIFICATE</U></div>
+        </div>
+
+        <!-- Dear Aspirants -->
+        <div class="cert-dear" id="certDear" style="font-size:18px;">Dear Aspirants,</div>
+
+        <!-- Body -->
+        <div class="cert-body" id="certBody" style="font-size:18px;">
+          This is to Certify <strong>VIJAY BABU NE</strong> is the Student of <strong>BCA</strong> at <strong>MAHENDRA ARTS AND SCIENCE COLLEGE</strong> has Successfully Completed <strong>"PYTHON"</strong> Internship From <strong>04.06.2026</strong> to <strong>22.06.2026</strong>.
+        </div>
+      </div>
+
+      <!-- Signature -->
+      <div class="cert-signature-area">
+        <svg width="100" height="36" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5,28 C15,8 25,5 35,18 C40,24 45,10 55,14 C65,18 70,8 80,12 C88,15 92,20 95,18" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="cert-sig-line" id="certSigLine" style="font-size:13px;">The Manager</div>
+        <div class="cert-sig-sub" id="certSigSub" style="font-size:13px;">KioTech</div>
+      </div>
+
+      <!-- Footer Addresses -->
+      <div class="cert-footer">
+        <div class="cert-footer-addr">
+          <strong>18, 2nd Floor, RR Complex, Nachiappa Road,</strong><br>
+          Near Bus Stand, Erode, Tamil Nadu 638001.
+        </div>
+        <div class="cert-footer-addr" style="text-align:right;">
+          <strong>249, 2nd Floor, VB Complex, Near Darling Showroom,</strong><br>
+          New Bus Stand Road, Salem, Tamil Nadu 636004.
+        </div>
+      </div>
+
+    </div><!-- end cert-wrapper -->
+  </div><!-- end right-panel -->
+</div><!-- end app-wrapper -->
+
+<script>
+// ===== INIT =====
+(function init() {
+  const today = new Date();
+  const todayStr = today.toISOString().split('T')[0];
+  document.getElementById('issuingDate').value = todayStr;
+
+  // Generate watermark
+  generateWatermark();
+  updateCert();
+})();
+
+function generateWatermark() {
+  const container = document.getElementById('certWatermark');
+  container.innerHTML = '';
+  // Fill with KioTech repeated text
+  for (let i = 0; i < 200; i++) {
+    const span = document.createElement('span');
+    span.textContent = 'KioTech ';
+    container.appendChild(span);
+  }
+}
+
+// ===== FORMAT DATE =====
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+// ===== CALC DURATION (exclude Sundays) =====
+function calcDuration() {
+  const from = document.getElementById('fromDate').value;
+  const to = document.getElementById('toDate').value;
+  const disp = document.getElementById('durationDisplay');
+
+  if (!from || !to) {
+    disp.textContent = 'Duration: — days (excluding Sundays)';
+    updateCert();
+    return;
+  }
+
+  const fromD = new Date(from);
+  const toD = new Date(to);
+
+  if (fromD > toD) {
+    disp.textContent = '⚠ From date must be before To date';
+    return;
+  }
+
+  let count = 0;
+  let cur = new Date(fromD);
+  while (cur <= toD) {
+    if (cur.getDay() !== 0) count++; // 0 = Sunday
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  disp.textContent = `Duration: ${count} working days (Sundays excluded)`;
+  updateCert();
+}
+
+// ===== UPDATE SIZES =====
+function updateSizes() {
+  ['Date','Title','Dear','Body','Sig'].forEach(n => {
+    const sl = document.getElementById('size' + n);
+    const val = sl.value;
+    document.getElementById('val' + n).textContent = val;
+
+    if (n === 'Date') {
+      document.getElementById('certDate').style.fontSize = val + 'px';
+    } else if (n === 'Title') {
+      document.getElementById('certTitle').style.fontSize = val + 'px';
+    } else if (n === 'Dear') {
+      document.getElementById('certDear').style.fontSize = val + 'px';
+    } else if (n === 'Body') {
+      document.getElementById('certBody').style.fontSize = val + 'px';
+    } else if (n === 'Sig') {
+      document.getElementById('certSigLine').style.fontSize = val + 'px';
+      document.getElementById('certSigSub').style.fontSize = val + 'px';
+    }
+  });
+}
+
+// ===== MAIN UPDATE =====
+function updateCert() {
+  const name = document.getElementById('studentName').value.trim().toUpperCase() || 'STUDENT NAME';
+  const college = document.getElementById('collegeName').value.trim().toUpperCase() || 'COLLEGE NAME';
+  const degree = document.getElementById('degree').value || 'DEGREE';
+  const dept = document.getElementById('department').value.trim() || '';
+  const yr = document.getElementById('year').value || '';
+  const domain = document.getElementById('domain').value.trim().toUpperCase() || 'INTERNSHIP DOMAIN';
+  const from = document.getElementById('fromDate').value;
+  const to = document.getElementById('toDate').value;
+  const issuing = document.getElementById('issuingDate').value;
+  const customBody = document.getElementById('customBody').value.trim();
+
+  // Date
+  const issuingFormatted = issuing ? formatDate(issuing) : formatDate(new Date().toISOString().split('T')[0]);
+  document.getElementById('certDate').textContent = 'Date : ' + issuingFormatted;
+
+  // Build degree line
+  let degreeLine = degree;
+  if (dept) degreeLine += ' (' + dept + ')';
+  if (yr) degreeLine += ' - ' + yr + ' Year';
+
+  // From / To dates
+  const fromFmt = from ? formatDate(from) : 'DD.MM.YYYY';
+  const toFmt = to ? formatDate(to) : 'DD.MM.YYYY';
+
+  // Body content
+  let bodyHTML = '';
+  if (customBody) {
+    // Replace placeholders in custom body
+    let processed = customBody
+      .replace(/\{NAME\}/g, `<strong>${name}</strong>`)
+      .replace(/\{DEGREE\}/g, `<strong>${degreeLine}</strong>`)
+      .replace(/\{COLLEGE\}/g, `<strong>${college}</strong>`)
+      .replace(/\{DOMAIN\}/g, `<strong>"${domain}"</strong>`)
+      .replace(/\{FROM\}/g, `<strong>${fromFmt}</strong>`)
+      .replace(/\{TO\}/g, `<strong>${toFmt}</strong>`);
+    bodyHTML = processed;
+  } else {
+    // Auto-generated body — DOMAIN kept together, no line break mid-domain
+    bodyHTML = `This is to Certify <strong>${name}</strong> is the Student of <strong>${degreeLine}</strong> at <strong>${college}</strong> has Successfully Completed <strong style="white-space:nowrap;">"${domain}"</strong> Internship From <strong>${fromFmt}</strong> to <strong>${toFmt}</strong>.`;
+  }
+
+  document.getElementById('certBody').innerHTML = bodyHTML;
+}
+
+// ===== HANDLE ATTACHED FORMAT FILE =====
+function handleFormatFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const url = ev.target.result;
+
+    // Show thumb in left panel
+    document.getElementById('attachedThumb').src = url;
+    document.getElementById('attachedName').textContent = file.name;
+    document.getElementById('attachedPreview').style.display = 'flex';
+
+    // Show as stamp in certificate (top right)
+    const stamp = document.getElementById('certAttachedStamp');
+    stamp.src = url;
+    stamp.style.display = 'block';
+
+    // Also subtle background layer
+    document.getElementById('certBgFormat').style.backgroundImage = `url(${url})`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeFormatFile() {
+  document.getElementById('formatFile').value = '';
+  document.getElementById('attachedPreview').style.display = 'none';
+  document.getElementById('certAttachedStamp').style.display = 'none';
+  document.getElementById('certAttachedStamp').src = '';
+  document.getElementById('certBgFormat').style.backgroundImage = '';
+}
+
+// ===== PRINT =====
+function printCert() {
+  window.print();
+}
+
+// ===== DOWNLOAD HTML =====
+function downloadHTML() {
+  const cert = document.getElementById('cert-wrapper').outerHTML;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>KioTech Certificate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:20px;background:#f0f0f0;display:flex;justify-content:center;}
+${document.querySelector('style').textContent}
+</style></head><body>${cert}</body></html>`;
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kiotech_certificate.html';
+  a.click();
+}
+</script>
+</body>
+</html>
